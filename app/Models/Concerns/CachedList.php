@@ -21,7 +21,11 @@ trait CachedList
 
     protected static function bootCachedList(): void
     {
-        $flush = fn () => Cache::forget(static::CACHE_KEY);
+        // Block body on purpose: Cache::forget() returns false for a missing key, and a false
+        // return value would stop the other model listeners from running.
+        $flush = function () {
+            Cache::forget(static::CACHE_KEY);
+        };
 
         static::saved($flush);
         static::deleted($flush);

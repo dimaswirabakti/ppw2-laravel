@@ -69,7 +69,9 @@ class Project extends Model
             }
         });
 
-        $flush = fn () => Cache::deleteMultiple([self::FEATURED_CACHE_KEY, 'dashboard.stats']);
+        $flush = function () {
+            Cache::forget(self::FEATURED_CACHE_KEY);
+        };
 
         static::saved($flush);
         static::deleted($flush);

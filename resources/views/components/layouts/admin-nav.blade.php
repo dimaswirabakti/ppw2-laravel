@@ -7,6 +7,7 @@
     ]);
 
     $admin = collect([
+        ['admin.categories.index', 'Kategori', 'grid', 'admin.categories.*'],
         ['admin.skills.index', 'Skill', 'tag', 'admin.skills.*'],
         ['admin.experiences.index', 'Pengalaman', 'briefcase', 'admin.experiences.*'],
         ['admin.educations.index', 'Pendidikan', 'graduation', 'admin.educations.*'],

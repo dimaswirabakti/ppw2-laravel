@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\ProjectController;
 use App\Http\Controllers\Api\V1\TokenController;
 use Illuminate\Support\Facades\Route;
@@ -7,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('v1')->name('api.v1.')->middleware('throttle:api')->group(function () {
     Route::post('tokens', [TokenController::class, 'store'])->middleware('throttle:login')->name('tokens.store');
 
+    Route::get('categories', [CategoryController::class, 'index'])->name('categories.index');
     Route::get('projects', [ProjectController::class, 'index'])->name('projects.index');
 
     Route::middleware('auth:sanctum')->group(function () {

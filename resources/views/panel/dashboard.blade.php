@@ -10,18 +10,30 @@
     <section aria-labelledby="ringkasan">
         <h2 id="ringkasan" class="sr-only">Ringkasan</h2>
         <div class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
-            <x-ui.stat label="Total project" :value="$stats['total']" />
-            <x-ui.stat label="Terbit" :value="$stats['published']" />
-            <x-ui.stat label="Draft" :value="$stats['draft']" />
             @can('access-admin')
-                <x-ui.stat label="Pesan masuk" :value="$stats['messages']" />
-                <x-ui.stat label="Belum dibaca" :value="$stats['unread']" />
+                <x-ui.stat label="Total project" :value="$stats['projects']" />
+                <x-ui.stat label="Total kategori" :value="$stats['categories']" />
+                <x-ui.stat label="Total teknologi" :value="$stats['technologies']" />
+                <x-ui.card>
+                    <p class="text-sm text-muted">Project terbaru</p>
+                    @if ($stats['latest'])
+                        <a href="{{ route('panel.projects.edit', $stats['latest']) }}" class="mt-2 block text-base font-semibold leading-snug text-ink underline-offset-4 hover:underline">{{ $stats['latest']->title }}</a>
+                        <p class="mt-1 text-sm text-subtle">Dibuat {{ $stats['latest']->created_at->translatedFormat('j F Y') }}</p>
+                    @else
+                        <p class="mt-2 text-sm text-muted">Belum ada project.</p>
+                    @endif
+                </x-ui.card>
+                <x-ui.stat label="Pesan belum dibaca" :value="$stats['unread']" />
+            @else
+                <x-ui.stat label="Total project" :value="$stats['total']" />
+                <x-ui.stat label="Terbit" :value="$stats['published']" />
+                <x-ui.stat label="Draft" :value="$stats['draft']" />
             @endcan
         </div>
     </section>
 
     <section aria-labelledby="terbaru">
-        <h2 id="terbaru" class="text-lg font-semibold text-ink">Project terbaru</h2>
+        <h2 id="terbaru" class="text-lg font-semibold text-ink">Lima project terakhir</h2>
 
         <div class="mt-4">
             @if ($recent->isEmpty())

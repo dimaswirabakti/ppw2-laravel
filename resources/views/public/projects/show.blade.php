@@ -11,7 +11,7 @@
                 <x-ui.badge tone="accent">{{ $project->category->name }}</x-ui.badge>
             @endif
             @if ($project->project_date)
-                <span class="text-sm text-subtle">{{ $project->project_date->translatedFormat('F Y') }}</span>
+                <span class="text-sm text-subtle">{{ $project->project_date->translatedFormat('j F Y') }}</span>
             @endif
         </div>
 
