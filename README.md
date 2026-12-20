@@ -90,6 +90,7 @@ Dasar: `/api/v1`. Semua respons JSON. Respons 429 memuat header `Retry-After`.
 | Metode | Alamat | Keterangan |
 |---|---|---|
 | GET | `/categories` | Daftar kategori (`name`, `slug`) |
+| GET | `/technologies` | Daftar teknologi atau tag (`name`, `slug`) |
 | POST | `/tokens` | Terbitkan token (`email`, `password`, `device_name`) |
 | DELETE | `/tokens` | Cabut token yang sedang dipakai |
 | GET | `/projects` | Proyek terbit. Parameter: `search`, `category`, `technology`, `sort`, `per_page`, `page` |
@@ -119,97 +120,11 @@ Endpoint yang butuh login memakai header `Authorization: Bearer <token>`.
 
 ## Skema database
 
-Dibuat dari migrasi di `database/migrations`. Tabel bawaan framework (sessions, cache, jobs, failed_jobs, personal_access_tokens) tidak digambar.
+Dibuat dari migrasi di `database/migrations`. Gambar memuat 14 tabel aplikasi. Tabel bawaan framework untuk cache dan session tidak digambar. Kode sumber diagram ada di [`docs/erd.dbml`](docs/erd.dbml) (format DBML untuk dbdiagram.io).
 
-```mermaid
-erDiagram
-    users ||--o{ projects : "memiliki"
-    categories |o--o{ projects : "mengelompokkan"
-    projects ||--o{ project_images : "galeri"
-    projects ||--o{ project_skill : ""
-    skills ||--o{ project_skill : ""
-    projects ||--o{ project_technology : ""
-    technologies ||--o{ project_technology : ""
+![Diagram ERD database Mini Katalog](docs/erd.png)
 
-    users {
-        bigint id PK
-        string name
-        string email UK
-        string password
-        string role
-    }
-    categories {
-        bigint id PK
-        string name UK
-        string slug UK
-    }
-    technologies {
-        bigint id PK
-        string name UK
-        string slug UK
-    }
-    skills {
-        bigint id PK
-        string name UK
-    }
-    projects {
-        bigint id PK
-        bigint user_id FK
-        bigint category_id FK "boleh kosong, null saat kategori dihapus"
-        string title UK
-        string slug UK
-        string short_description
-        text description
-        string status "draft atau published"
-        string thumbnail
-        date project_date "field domain, boleh kosong"
-        boolean is_featured
-        string project_url
-        string repository_url
-        timestamp deleted_at "soft delete"
-    }
-    project_images {
-        bigint id PK
-        bigint project_id FK
-        string path
-        string caption
-        int sort_order
-    }
-    project_skill {
-        bigint project_id PK, FK
-        bigint skill_id PK, FK
-    }
-    project_technology {
-        bigint project_id PK, FK
-        bigint technology_id PK, FK
-    }
-    contacts {
-        bigint id PK
-        string name
-        string email
-        string subject
-        text message
-        boolean is_read
-    }
-    experiences {
-        bigint id PK
-        string company
-        string position
-        date start_date
-        date end_date
-        text description
-    }
-    educations {
-        bigint id PK
-        string institution
-        string degree
-        string major
-        smallint start_year
-        smallint end_year
-    }
-```
-
-`contacts`, `experiences`, dan `educations` berdiri sendiri tanpa relasi.
+`contacts`, `experiences`, `educations`, `jobs`, dan `failed_jobs` berdiri sendiri tanpa relasi. `personal_access_tokens` memakai kolom polimorfik `tokenable_*` tanpa foreign key.
 
 ## Deployment
 

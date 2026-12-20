@@ -20,4 +20,5 @@ Route::prefix('v1')->name('api.v1.')->middleware('throttle:api')->group(function
     });
 
     Route::get('projects/{project}', [ProjectController::class, 'show'])->name('projects.show');
+    Route::get('technologies', 'App\Http\Controllers\Api\V1\TechnologyController@index')->name('technologies.index');
 });
