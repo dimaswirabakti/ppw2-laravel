@@ -90,6 +90,7 @@ Dasar: `/api/v1`. Semua respons JSON. Respons 429 memuat header `Retry-After`.
 | Metode | Alamat | Keterangan |
 |---|---|---|
 | GET | `/categories` | Daftar kategori (`name`, `slug`) |
+| GET | `/technologies` | Daftar teknologi atau tag (`name`, `slug`) |
 | POST | `/tokens` | Terbitkan token (`email`, `password`, `device_name`) |
 | DELETE | `/tokens` | Cabut token yang sedang dipakai |
 | GET | `/projects` | Proyek terbit. Parameter: `search`, `category`, `technology`, `sort`, `per_page`, `page` |
