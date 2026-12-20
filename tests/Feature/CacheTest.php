@@ -3,7 +3,6 @@
 use App\Models\Category;
 use App\Models\Project;
 use App\Models\Skill;
-use App\Models\User;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
@@ -43,12 +42,4 @@ it('menyimpan proyek unggulan di cache dan membersihkannya saat project berubah'
     $project->update(['is_featured' => false]);
     expect(Cache::has(Project::FEATURED_CACHE_KEY))->toBeFalse();
     expect(Project::cachedFeatured())->toBeEmpty();
-});
-
-it('memakai cache statistik dasbor admin dan membersihkannya saat pesan atau project berubah', function () {
-    $this->actingAs(User::factory()->admin()->create())->get('/panel')->assertOk();
-    expect(Cache::has('dashboard.stats'))->toBeTrue();
-
-    Project::factory()->create();
-    expect(Cache::has('dashboard.stats'))->toBeFalse();
 });

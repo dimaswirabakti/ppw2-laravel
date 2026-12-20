@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Cache;
 
 class Contact extends Model
 {
@@ -18,13 +17,5 @@ class Contact extends Model
         return [
             'is_read' => 'boolean',
         ];
-    }
-
-    protected static function booted(): void
-    {
-        $flush = fn () => Cache::forget('dashboard.stats');
-
-        static::saved($flush);
-        static::deleted($flush);
     }
 }
