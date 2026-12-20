@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\EducationController;
 use App\Http\Controllers\Admin\ExperienceController;
 use App\Http\Controllers\Admin\MessageController;
@@ -48,6 +49,7 @@ Route::middleware('auth')->prefix('panel')->name('panel.')->group(function () {
 });
 
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::resource('categories', CategoryController::class)->except('show');
     Route::resource('skills', SkillController::class)->only(['index', 'edit', 'update']);
     Route::resource('experiences', ExperienceController::class)->except('show');
     Route::resource('educations', EducationController::class)->except('show');
