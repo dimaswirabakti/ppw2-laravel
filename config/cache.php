@@ -1,5 +1,12 @@
 <?php
 
+use App\Models\Category;
+use App\Models\Education;
+use App\Models\Experience;
+use App\Models\Project;
+use App\Models\Skill;
+use App\Models\Technology;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Str;
 
 return [
@@ -131,6 +138,15 @@ return [
     |
     */
 
-    'serializable_classes' => false,
+    // Only the classes of cached model lists may be unserialized.
+    'serializable_classes' => [
+        Collection::class,
+        Category::class,
+        Education::class,
+        Experience::class,
+        Project::class,
+        Skill::class,
+        Technology::class,
+    ],
 
 ];

@@ -115,4 +115,7 @@ return [
         'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),
     ],
 
+    // Recipient of the notification sent when someone submits the contact form.
+    'contact_to' => env('CONTACT_NOTIFY_ADDRESS', 'admin@example.com'),
+
 ];
